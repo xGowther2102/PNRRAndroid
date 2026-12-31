@@ -1,0 +1,58 @@
+{
+  "$schema": "https://recompa.app/schema/recompa.json",
+  "format": 1,
+  "kind": "port",
+  "name": "PNRRAndroid",
+  "game": "NieR Replicant ver.1.22474487139...",
+  "developer": "xGowther2102",
+  "original_platform": "ps4",
+  "type": "recomp",
+  "description": "Native ARM64 Android port of NieR Replicant ver.1.22474487139... (CUSA18742) via static recompilation with Vulkan rendering, LibAtrac9 + 48 kHz stereo AAudio, direct .pkg streaming (Base 01.00, Update 01.03, optional 4 YoRHa DLC), custom Vulkan driver loader, 6-tab live Quick Menu, touch layout editor, and physical gamepad remapping. Requires Android 11+ (ARM64, 16 KB page alignment), Vulkan 1.1+, and 8 GB+ RAM. Thermal optimization is still in progress; an external phone cooler is recommended.",
+  "genres": [
+    "action",
+    "rpg"
+  ],
+  "dual_screen": false,
+  "asset_pattern": "(?i)^PNRRAndroid-.*\\.apk$",
+  "assets": [
+    {
+      "id": "base_pkg",
+      "label": "NieR Replicant ver.1.22474487139... Base .pkg (CUSA18742 v01.00)",
+      "accepted": [],
+      "optional": false,
+      "manual": true,
+      "zip_ok": false,
+      "romm": false,
+      "delivery": {
+        "mode": "in_app_picker"
+      },
+      "instructions_md": "Provide your own legally obtained backup of **NieR Replicant ver.1.22474487139...** (`CUSA18742` Base `01.00` `.pkg`). Copy it to `/sdcard/NierReplicant/` or import it directly from the **Files** tab inside PNRRAndroid, then tap **Prepare files** (direct streaming, no unpacking)."
+    },
+    {
+      "id": "update_pkg",
+      "label": "Official Update 01.03 .pkg (CUSA18742)",
+      "accepted": [],
+      "optional": true,
+      "manual": true,
+      "zip_ok": false,
+      "romm": false,
+      "delivery": {
+        "mode": "in_app_picker"
+      },
+      "instructions_md": "Optional (recommended): copy your `CUSA18742` Update `01.03` `.pkg` into `/sdcard/NierReplicant/` alongside the base package, or import it from the **Files** tab before tapping **Prepare files**."
+    },
+    {
+      "id": "dlc_4yorha",
+      "label": "4 YoRHa DLC .pkg (CUSA18742)",
+      "accepted": [],
+      "optional": true,
+      "manual": true,
+      "zip_ok": false,
+      "romm": false,
+      "delivery": {
+        "mode": "in_app_picker"
+      },
+      "instructions_md": "Optional: copy your `4 YoRHa` DLC `.pkg` into `/sdcard/NierReplicant/dlcs/` or import it from the **Files** tab inside PNRRAndroid."
+    }
+  ]
+}
