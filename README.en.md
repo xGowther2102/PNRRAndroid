@@ -25,9 +25,11 @@
   <img src="https://img.shields.io/badge/Direct%20fPKG-Streaming-8D7B5E" alt="Direct fPKG" />
   <img src="https://img.shields.io/badge/AAudio-LibAtrac9-2B5B84" alt="AAudio LibAtrac9" />
   <img src="https://img.shields.io/badge/C%20%2F%20C%2B%2B%20NDK-ARM64-00599C?logo=cplusplus&logoColor=white" alt="C / C++ NDK ARM64" />
+  <br />
+  <a href="https://recompa.app/port/pnrrandroid/"><img src="https://recompa.app/badge.svg" alt="Available on Recompa" /></a>
 </p>
 
-> **Current Version:** `v0.4.0` · **Android Port Creator:** `xGowther2102`  
+> **Current Version:** `v0.4.2` · **Android Port Creator:** `xGowther2102`  
 > Native ARM64 static recompilation for Android with automatic on-device `Direct fPKG` preparation.
 
 **PNRRAndroid** is a native Android port of **NieR Replicant ver.1.22474487139... (`CUSA18742`)** powered by **static recompilation to ARM64** rather than traditional emulation. Original PlayStation 4 code (`Base 01.00`, `Update 01.03`, and optional `4 YoRHa` DLC) runs on a custom pure-C HLE system layer, **native Vulkan renderer**, **`LibAtrac9` + 48 kHz stereo `AAudio`** audio mixer, and direct `.pkg` streaming without unpacking.
@@ -96,9 +98,9 @@
 
 ## Installation
 
-1. Download and install `PNRRAndroid-v0.4.0-release.apk` from **[Releases](https://github.com/xGowther2102/PNRRAndroid/releases/latest)**.
+1. Download and install `PNRRAndroid-v0.4.2-release.apk` from **[Releases](https://github.com/xGowther2102/PNRRAndroid/releases/latest)**.
 2. Open **PNRRAndroid** and follow the interactive **4-step Install Guide** to grant *All files access*.
-3. Copy your legitimate `.pkg` dumps into **`/sdcard/NierReplicant/`** (`Base 01.00` + optional `Update 01.03`) and optional DLC (`4 YoRHa`) into **`/sdcard/NierReplicant/dlcs/`** — or import them directly from the *Files* tab.
+3. Copy your legitimate `.pkg` dumps into **`/sdcard/NierReplicant/`** (`Base 01.00` + `Update 01.03` required) and optional DLC (`4 YoRHa`) into **`/sdcard/NierReplicant/dlcs/`** — or import them directly from the *Files* tab.
 4. Tap **`Prepare files`** (1 tap on-device), apply the recommended profile for your SoC, and tap **`▶ Play`**.
 
 ---
@@ -111,7 +113,7 @@
 
 ### Direct fPKG, Saves & Diagnostics
 * **All-on-device management:** direct `.pkg` streaming without unpacking gigabytes, automatic extraction of official `sce_sys` artwork and `TROPHY.TRP`, save importer (`data.dat` / `.zip`) with automatic pre-backup and atomic writes, `.zip` backups under `backups/`, and 1-click `.zip` diagnostic log exporter (with external SAF save).
-* **Recovery, OTA & release hardening:** **`CrashReporter`** with automatic modal on abnormal `:game` exits (copy or export `.zip`), in-app OTA updater with progress bar and **SHA-256** verification, optional 6-hour background alerts (public `GitHub Releases` channel), and APK/native library release hardening.
+* **Recovery, OTA & release hardening:** **`CrashReporter`** with automatic modal on abnormal `:game` exits (copy or export `.zip`), in-app OTA updater with progress bar and **SHA-256** verification, optional 6-hour background alerts (`GitHub Releases`), and APK/native library release hardening.
 
 ### Launcher, Controls, Quick Menu, Trophies & Cheats
 * **6-tab horizontal launcher:** **`GRIMOIRE` / `LUNAR` / `MONO`** themes, **`SPLIT`** or **`HERO`** home layout, 4-step Install Guide, SoC detector, built-in graphics glossary, and BGM mini-player (***Ashes of Dreams - New (ver.1.22474487139...)***) with live volume slider and auto-pause while playing.
@@ -126,7 +128,7 @@
 <details>
 <summary><b>Quick FAQ — `.pkg` Paths, Drivers, Prompts, Saves &amp; Cheats</b></summary>
 
-* **Where do I place my `.pkg` files?** Place `Base 01.00` (and optional `Update 01.03`) in `/sdcard/NierReplicant/`, and optional DLC (`4 YoRHa`) in `/sdcard/NierReplicant/dlcs/`. You can also import them straight from *Files*.
+* **Where do I place my `.pkg` files?** Place `Base 01.00` and `Update 01.03` (required) in `/sdcard/NierReplicant/`, and optional DLC (`4 YoRHa`) in `/sdcard/NierReplicant/dlcs/`. You can also import them straight from *Files*.
 * **The game closes immediately with a custom driver?** Make sure the driver matches your GPU family (e.g., Turnip Adreno 6xx on Snapdragon 865/870). Otherwise switch back to **Turnip APK** or **Auto** under *Files → Vulkan Driver*.
 * **How about Mali / Dimensity / Exynos / Tensor?** Support for these GPUs is experimental and covered by the SoC detector and repository browser (PanVK / RADV).
 * **How do I change button prompts or edit the touch HUD?** Open *Controller* to pick the touch skin, in-game button prompt atlas (`PS4/PS5/Xbox/Switch/Zero/Nier`), remap a physical gamepad, or open **`Edit touch layout`** without launching the game.
@@ -152,7 +154,7 @@
 
 ## Known Issues
 
-* **Thermal optimization (in progress):** the game can still run warm during extended play or in dense open areas with many visible objects. While a proper solution is being developed, **an external phone cooler is recommended**, alongside **`30 FPS`**, **Dynamic Resolution**, and `Balanced`/`Battery` profile.
+* **Thermal & efficiency progress (ongoing):** this release already reduces load and improves thermal behavior compared to earlier builds; further optimization is ongoing, so **an external phone cooler is still recommended** for long sessions (alongside **`30 FPS`**, **Dynamic Resolution**, and `Balanced`/`Battery` profile).
 * Custom Vulkan drivers targeting a different GPU family (for example, an Adreno 8xx driver on Adreno 650) will exit during Vulkan initialization.
 * Under **Cheats (`v1`)**, high damage multipliers on multi-phase bosses or infinite items on specific quests may cause progression softlocks.
 
@@ -160,7 +162,12 @@
 
 ## Version History
 
-* **`v0.4.0` (Current — First Public Release):**
+* **`v0.4.2` (Current):**
+  * Fixed white/untextured canyon walls in the Lost Shrine (shader cache refreshes automatically on first launch) and reduced flickering on grass, objects, and shadows.
+  * New boot loading screen showing shader preparation progress, thermal and smoothness improvements (external cooler still recommended for long sessions), an extra image upscaling option, trophy unlock fix, and **Files → Cache** manager.
+  * New **Mods & Emotes** manager under **Files** (external `.zip` packs, priority ordering, enable/disable, and in-app import; no emotes are bundled inside the APK).
+  * All on-screen buttons now hide automatically when using a physical gamepad (toggle under **Quick Menu → HUD**), the **EMOTE** touch button can be moved and resized, **`Update 01.03`** is now required alongside **`Base 01.00`**, and **Recompa.app** listing is integrated.
+* **`v0.4.0` (First Release):**
   * Native ARM64 port of *NieR Replicant ver.1.22474487139...* (`CUSA18742`) with on-device `Direct fPKG` setup, `LibAtrac9` + `AAudio`, live dynamic resolution, SoC profiles, and multi-driver library with 23 curated repositories.
   * 6-tab horizontal launcher (3 themes, 4-step Install Guide, *Ashes of Dreams - New* BGM mini-player, glossary), fullscreen touch layout editor, 7 button prompt atlases, physical gamepad remapper, 6-tab live Quick Menu, PS4 trophies, and 16 live cheats.
   * `.zip` save backup/import, `.zip` log extractor, `CrashReporter`, SHA-256 OTA updater with background alerts, and release hardening for APK and native libraries.
@@ -178,3 +185,5 @@
   &nbsp;
   <a href="https://paypal.me/xGowther2102"><img src="https://img.shields.io/badge/PayPal-Direct%20Donation-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal" height="36" /></a>
 </p>
+
+[![Disponible en Recompa](https://recompa.app/badge.svg)](https://recompa.app/port/pnrrandroid/)

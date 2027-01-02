@@ -32,14 +32,14 @@
       "id": "update_pkg",
       "label": "Official Update 01.03 .pkg (CUSA18742)",
       "accepted": [],
-      "optional": true,
+      "optional": false,
       "manual": true,
       "zip_ok": false,
       "romm": false,
       "delivery": {
         "mode": "in_app_picker"
       },
-      "instructions_md": "Optional (recommended): copy your `CUSA18742` Update `01.03` `.pkg` into `/sdcard/NierReplicant/` alongside the base package, or import it from the **Files** tab before tapping **Prepare files**."
+      "instructions_md": "Required: copy your `CUSA18742` Update `01.03` `.pkg` into `/sdcard/NierReplicant/` alongside the base package, or import it from the **Files** tab before tapping **Prepare files**."
     },
     {
       "id": "dlc_4yorha",

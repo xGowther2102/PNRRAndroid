@@ -8,7 +8,23 @@ Release log for the Android port of *NieR Replicant ver.1.22474487139...* (`CUSA
 
 ---
 
-* **`v0.4.0` (First Public Release):**
+* **`v0.4.2` (Current):**
+  * **Graphics & Performance:**
+    * Fixed white/untextured canyon walls in the Lost Shrine (shader cache refreshes automatically on first launch).
+    * Reduced flickering on grass, objects, and shadows.
+    * Added an extra image upscaling option and rendering improvements on newer Adreno devices.
+  * **Boot, Cache & Trophies:**
+    * New loading screen showing real progress while preparing shaders, with a smooth fade into the game.
+    * Smoother in-game asset loading and a new **Files → Cache** manager to clear individual categories or all temporary cache at once.
+    * Fixed PS4 trophy unlocking and display (`47/47`).
+  * **Mods, Emotes, Controls & Distribution:**
+    * New **Mods & Emotes** manager under **Files** (external `.zip` packs, enable/disable, priority ordering, in-app import, and deletion; no emotes are bundled in the APK).
+    * When playing with a physical gamepad, **all** on-screen buttons hide automatically (configurable in **Quick Menu → HUD → Buttons on gamepad**).
+    * In touch mode, the **EMOTE** button can now be moved and resized from both **EDIT** and the fullscreen **Touch Layout Editor**.
+    * **`Update 01.03`** is now required alongside **`Base 01.00`** (only the `4 YoRHa` DLC stays optional), with official **Recompa.app** link and badge.
+    * **Thermal & efficiency progress:** this release already reduces load and improves thermal behavior compared to earlier builds; further optimization is ongoing, so an external phone cooler is still recommended for long sessions.
+
+* **`v0.4.0` (First Release):**
   * **ARM64 Native Core & Vulkan Renderer:**
     * **100% recompiled** ARM64 execution with **`16 KB`** page alignment (`Android 11+ / API 30+`).
     * **Live Dynamic Resolution** in the Quick Menu with automatic thermal drop to **`540p`**, LOD scaling, shadow cascade/resolution controls, **Enlighten** update rate (`1/1`–`1/8`), and post-FX toggles (SSAO, SSR, DoF, volumetric fog, light shafts, TAA, blur/distortion).
@@ -25,5 +41,5 @@ Release log for the Android port of *NieR Replicant ver.1.22474487139...* (`CUSA
   * **Saves, Diagnostics, OTA & Release Hardening:**
     * Save importer (`data.dat` / `.zip`) with automatic pre-backup and atomic writes, `.zip` restore list (`backups/`), persistent logs (`nierreplicant.log` / `nierreplicant.prev.log`), and `.zip` diagnostic bundle exporter with external SAF copy.
     * **`CrashReporter`** with automatic modal after abnormal `:game` exits (copy or export `.zip`).
-    * **In-app OTA updater** with progress bar and **SHA-256** verification (public `GitHub Releases` channel) plus optional 6-hour background update notifications.
+    * **In-app OTA updater** with progress bar and **SHA-256** verification (`GitHub Releases`) plus optional 6-hour background update notifications.
     * APK and native library release hardening (**RSA-4096 v2** signing, **R8 + shrinkResources**, encrypted `PNS1` SoC database, minimized `.so` dynamic symbol exports, XOR-obfuscated strings, and runtime anti-tamper/anti-debug/signature checks).

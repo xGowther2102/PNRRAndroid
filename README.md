@@ -25,9 +25,11 @@
   <img src="https://img.shields.io/badge/Direct%20fPKG-Streaming-8D7B5E" alt="Direct fPKG" />
   <img src="https://img.shields.io/badge/AAudio-LibAtrac9-2B5B84" alt="AAudio LibAtrac9" />
   <img src="https://img.shields.io/badge/C%20%2F%20C%2B%2B%20NDK-ARM64-00599C?logo=cplusplus&logoColor=white" alt="C / C++ NDK ARM64" />
+  <br />
+  <a href="https://recompa.app/port/pnrrandroid/"><img src="https://recompa.app/badge.svg" alt="Disponible en Recompa" /></a>
 </p>
 
-> **Versión actual:** `v0.4.0` · **Creador del port Android:** `xGowther2102`  
+> **Versión actual:** `v0.4.2` · **Creador del port Android:** `xGowther2102`  
 > Recompilación estática nativa ARM64 para Android con preparación automática `Direct fPKG` en el dispositivo.
 
 **PNRRAndroid** es un port nativo de **NieR Replicant ver.1.22474487139... (`CUSA18742`)** para Android mediante **recompilación estática a ARM64** en lugar de emulación tradicional. El código de PlayStation 4 (`Base 01.00`, `Update 01.03` y DLC `4 YoRHa`) se ejecuta sobre una capa de sistema HLE propia en C puro, **renderizador Vulkan nativo**, audio **`LibAtrac9` + `AAudio` estéreo 48 kHz** y lectura directa de archivos `.pkg` sin descomprimir.
@@ -96,9 +98,9 @@
 
 ## Instalación
 
-1. Descarga e instala `PNRRAndroid-v0.4.0-release.apk` desde **[Releases](https://github.com/xGowther2102/PNRRAndroid/releases/latest)**.
+1. Descarga e instala `PNRRAndroid-v0.4.2-release.apk` desde **[Releases](https://github.com/xGowther2102/PNRRAndroid/releases/latest)**.
 2. Abre **PNRRAndroid** y sigue la **Guía de instalación interactiva de 4 pasos** para conceder *Acceso a todos los archivos*.
-3. Coloca tus copias legítimas `.pkg` en **`/sdcard/NierReplicant/`** (`Base 01.00` + `Update 01.03` opcional) y el DLC opcional (`4 YoRHa`) en **`/sdcard/NierReplicant/dlcs/`** — o impórtalos directamente desde la pestaña *Archivos*.
+3. Coloca tus copias legítimas `.pkg` en **`/sdcard/NierReplicant/`** (`Base 01.00` + `Update 01.03` obligatorios) y el DLC opcional (`4 YoRHa`) en **`/sdcard/NierReplicant/dlcs/`** — o impórtalos directamente desde la pestaña *Archivos*.
 4. Pulsa **`Preparar archivos`** (1 toque en el dispositivo), aplica el perfil recomendado para tu SoC y pulsa **`▶ Jugar`**.
 
 ---
@@ -111,7 +113,7 @@
 
 ### Direct fPKG, Saves y Diagnóstico
 * **Gestión integral en el móvil:** streaming directo `.pkg` sin extraer gigabytes, extracción automática del arte oficial (`sce_sys`) y `TROPHY.TRP`, importador de partidas (`data.dat` / `.zip`) con respaldo automático previo y escritura atómica, respaldos `.zip` en `backups/` y exportador de diagnóstico `.zip` (con selector externo SAF).
-* **Recuperación, OTA y protección:** **`CrashReporter`** con informe automático ante cierres inesperados de `:game` (copiar o exportar `.zip`), actualizador OTA in-app con progreso y verificación **SHA-256**, avisos opcionales en segundo plano cada 6 h (`GitHub Releases` público) y endurecimiento de lanzamiento en APK y librerías nativas.
+* **Recuperación, OTA y protección:** **`CrashReporter`** con informe automático ante cierres inesperados de `:game` (copiar o exportar `.zip`), actualizador OTA in-app con progreso y verificación **SHA-256**, avisos opcionales en segundo plano cada 6 h (`GitHub Releases`) y endurecimiento de lanzamiento en APK y librerías nativas.
 
 ### Launcher, Controles, Menú Rápido, Trofeos y Trucos
 * **Launcher horizontal de 6 pestañas:** temas **`GRIMOIRE` / `LUNAR` / `MONO`**, inicio **`DIVIDIDO`** o **`PANORÁMICO`**, guía de instalación de 4 pasos, detector SoC, glosario gráfico integrado y mini-reproductor BGM (***Ashes of Dreams - New (ver.1.22474487139...)***) con control de volumen en vivo y pausa automática al jugar.
@@ -126,7 +128,7 @@
 <details>
 <summary><b>Preguntas frecuentes (FAQ) — Rutas `.pkg`, Drivers, Botones, Saves y Trucos</b></summary>
 
-* **¿Dónde coloco mis archivos `.pkg`?** Copia `Base 01.00` (y `Update 01.03` opcional) en `/sdcard/NierReplicant/`, y los DLCs opcionales (`4 YoRHa`) en `/sdcard/NierReplicant/dlcs/`. También puedes importarlos desde *Archivos* sin mover carpetas manualmente.
+* **¿Dónde coloco mis archivos `.pkg`?** Copia `Base 01.00` y `Update 01.03` (obligatorios) en `/sdcard/NierReplicant/`, y los DLCs opcionales (`4 YoRHa`) en `/sdcard/NierReplicant/dlcs/`. También puedes importarlos desde *Archivos* sin mover carpetas manualmente.
 * **¿El port cierra al iniciar con un driver personalizado?** Asegúrate de que el driver coincida con tu GPU (por ejemplo, Turnip Adreno 6xx en Snapdragon 865/870). Si falla, cambia a **Turnip APK** o **Automático** en *Archivos → Driver Vulkan*.
 * **¿Cómo funciona en Mali / Dimensity / Exynos / Tensor?** El soporte para estas GPUs es experimental y se incluye en el detector SoC y catálogo de repositorios (PanVK / RADV).
 * **¿Cómo cambio los iconos de botones o edito el HUD táctil?** Desde la pestaña *Mando* puedes elegir el estilo táctil, el atlas de iconos dentro del juego (`PS4/PS5/Xbox/Switch/Zero/Nier`), remapear tu mando físico o abrir **`Editar layout táctil`** sin iniciar el juego.
@@ -152,7 +154,7 @@
 
 ## Errores conocidos
 
-* **Optimización térmica (en progreso):** el juego todavía puede elevar la temperatura en sesiones prolongadas o zonas abiertas densas con muchos elementos en pantalla. Mientras se trabaja en una solución más profunda, **se recomienda utilizar un cooler / disipador externo**, mantener **`30 FPS`**, **Resolución Dinámica** y perfil `Equilibrado` o `Batería`.
+* **Mejoras térmicas y de eficiencia (en progreso):** esta versión ya reduce la carga y mejora el comportamiento térmico respecto a versiones anteriores; seguimos trabajando en bajarla aún más, por lo que **se sigue recomendando usar un cooler / disipador externo** en sesiones largas (junto a **`30 FPS`**, **Resolución Dinámica** y perfil `Equilibrado` o `Batería`).
 * Los drivers Vulkan personalizados de otra familia de GPU (por ejemplo, un driver Adreno 8xx en Adreno 650) provocan cierre al inicializar Vulkan.
 * En la pestaña de **Trucos (`v1`)**, un multiplicador de daño muy alto en jefes multifase o el uso de ítems infinitos en misiones específicas puede causar *softlocks* de progreso.
 
@@ -160,7 +162,12 @@
 
 ## Historial de versiones
 
-* **`v0.4.0` (Actual — Primera versión pública):**
+* **`v0.4.2` (Actual):**
+  * Corregidas las paredes blancas/sin textura del cañón en el Santuario Perdido (la caché de shaders se renueva sola en el primer arranque) y reducidos los parpadeos en pasto, objetos y sombras.
+  * Nueva pantalla de carga con progreso real al preparar shaders, mejoras térmicas y de fluidez (cooler recomendado en sesiones largas), opción adicional de escalado de imagen, corrección de trofeos y gestor **Archivos → Caché**.
+  * Nuevo gestor de **Mods y Emotes** en **Archivos** (packs externos `.zip`, prioridad, activar/desactivar e importar desde el móvil; el APK no incluye emotes).
+  * Al usar mando físico se ocultan todos los botones en pantalla (configurable en **Menú Rápido → HUD**), en táctil el botón **EMOTE** se puede mover y redimensionar, **Update `01.03`** pasa a ser obligatorio junto a **Base `01.00`** y se añade la ficha oficial en **Recompa.app**.
+* **`v0.4.0` (Primera versión):**
   * Port nativo ARM64 de *NieR Replicant ver.1.22474487139...* (`CUSA18742`) con preparación automática `Direct fPKG` en el dispositivo, audio `LibAtrac9` + `AAudio`, resolución dinámica en vivo, perfiles SoC y biblioteca multidriver con 23 repositorios.
   * Launcher horizontal de 6 pestañas (3 temas, guía de 4 pasos, mini-player BGM *Ashes of Dreams - New*, glosario), editor táctil fullscreen, 7 atlas de botones, remapeo físico, Menú Rápido de 6 pestañas, trofeos PS4 y 16 trucos en vivo.
   * Respaldo/importación `.zip` de partidas, extractor de logs `.zip`, `CrashReporter`, actualizador OTA con SHA-256 + avisos en segundo plano, y endurecimiento de seguridad en APK y librerías nativas.
@@ -178,3 +185,5 @@
   &nbsp;
   <a href="https://paypal.me/xGowther2102"><img src="https://img.shields.io/badge/PayPal-Donaci%C3%B3n%20directa-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal" height="36" /></a>
 </p>
+
+[![Disponible en Recompa](https://recompa.app/badge.svg)](https://recompa.app/port/pnrrandroid/)
