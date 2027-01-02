@@ -26,7 +26,6 @@
   <img src="https://img.shields.io/badge/AAudio-LibAtrac9-2B5B84" alt="AAudio LibAtrac9" />
   <img src="https://img.shields.io/badge/C%20%2F%20C%2B%2B%20NDK-ARM64-00599C?logo=cplusplus&logoColor=white" alt="C / C++ NDK ARM64" />
   <br />
-  <a href="https://recompa.app/port/pnrrandroid/"><img src="https://recompa.app/badge.svg" alt="Disponible en Recompa" /></a>
 </p>
 
 > **Versión actual:** `v0.4.2` · **Creador del port Android:** `xGowther2102`  
